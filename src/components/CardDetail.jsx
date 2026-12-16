@@ -1,41 +1,77 @@
 import React, { useEffect, useState } from "react";
 import { useParams } from "react-router-dom";
 import { products } from "../assets/assets";
+import Cards from "./Cards";
 
 function CardDetail() {
   const [card, setCard] = useState({});
+  const [sameCategory, setSameCategory] = useState([])
 
   const { id } = useParams();
-  // console.log(id)
+  
   useEffect(() => {
-    products.map((product) => {
-      if (product.id == id) {
-        setCard(product);
-      }
-    });
-  }, []);
+    let product = [...products]
+    let selectProduct = product.find((item)=>item.id == id)
+    setCard(selectProduct)
+
+    let sameCategoryProduct = product.filter((item)=> item.category === selectProduct.category)
+    setSameCategory(sameCategoryProduct);
+
+   
+  }, [id]);
+  console.log(sameCategory);
+   
 
   return (
     <>
-      <div className="min-h-screen flex flex-col justify-center items-center">
-        <h1 className="text-2xl text-center font-bold">PRODUCT DETAILS</h1>
-        <div className="flex items-center w-2xl gap-8 shadow-2xl p-8 rounded-xl">
-          <div>
-            <img
-              className="w-4xl h-64 object-contain"
-              src={card.image}
-              alt={card.title}
-            />
+      <div className="flex flex-col items-center gap-6  ">
+        <h1 className="text-2xl font-bold pt-2.5">PRODUCT DETAILS </h1>
+
+        <div className="w-[90%] shadow-2xl p-8 rounded-xl ">
+          
+          <div className="flex items-center gap-8 ">
+            <div className="">
+              <img
+                className=" object-contain"
+                src={card.image}
+                alt={card.title}
+              />
+            </div>
+
+            <div className="flex flex-col gap-3  p-2 ">
+              <p>ID: {card.id}</p>
+              <p>Title: {card.title}</p>
+              <p>Price: {card.price}$</p>
+              <p>Category: {card.category}</p>
+              <p>Description: {card.description}</p>
+            </div>
           </div>
 
-          <div className="flex flex-col gap-3">
-            <p>ID: {card.id}</p>
-            <p>Title: {card.title}</p>
-            <p>Price: {card.price}$</p>
-            <p>Category: {card.category}</p>
-            <p>Description: {card.description}</p>
+          
+          <div className="flex justify-center gap-6 mt-6">
+            <button className="bg-black text-white px-6 py-3 rounded-lg cursor-pointer">
+              ADD TO CART
+            </button>
+
+            <button className="bg-blue-600 text-white px-6 py-3 rounded-lg cursor-pointer">
+              BUY
+            </button>
           </div>
         </div>
+      </div>
+
+      <div className="flex flex-wrap justify-center gap-5 mt-10">
+        {sameCategory.map((item)=>(
+          <Cards
+          key={item.id}
+          id={item.id}
+          image={item.image}
+          title={item.title}
+          price={item.price}
+          />
+
+          
+        ))}
       </div>
     </>
   );
