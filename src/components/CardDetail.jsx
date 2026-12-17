@@ -19,7 +19,7 @@ function CardDetail() {
 
    
   }, [id]);
-  console.log(sameCategory);
+  // console.log(sameCategory);
    
 
   return (
@@ -27,23 +27,23 @@ function CardDetail() {
       <div className="flex flex-col items-center gap-6  ">
         <h1 className="text-2xl font-bold pt-2.5">PRODUCT DETAILS </h1>
 
-        <div className="w-[90%] shadow-2xl p-8 rounded-xl ">
+        <div className="w-[90%] shadow-2xl p-8 rounded-xl flex flex-col flex-wrap ">
           
-          <div className="flex items-center gap-8 ">
-            <div className="">
+          <div className="flex items-center gap-8 h-80 w-2xl w-full flex-wrap">
+            <div className="w-[30%]  h-[300px]">
               <img
-                className=" object-contain"
+                className=" h-full"
                 src={card.image}
                 alt={card.title}
               />
             </div>
 
-            <div className="flex flex-col gap-3  p-2 ">
-              <p>ID: {card.id}</p>
-              <p>Title: {card.title}</p>
-              <p>Price: {card.price}$</p>
-              <p>Category: {card.category}</p>
-              <p>Description: {card.description}</p>
+            <div className="flex flex-col gap-3  p-2 w-[60%] ">
+              <p>ID:    {card.id}</p>
+              <p>Title:   {card.title}</p>
+              <p>Price:   {card.price}$</p>
+              <p>Category:    {card.category}</p>
+              <p>Description:   {card.description}</p>
             </div>
           </div>
 
@@ -58,6 +58,10 @@ function CardDetail() {
             </button>
           </div>
         </div>
+      </div>
+
+      <div className="text-center mt-5 text-2xl p-2 shadow-[0_0_10px_rgba(0,0,255,0.23)] ">
+        <h1>Same Category Products</h1>
       </div>
 
       <div className="flex flex-wrap justify-center gap-5 mt-10">
