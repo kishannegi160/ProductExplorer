@@ -30,12 +30,24 @@ function Products() {
       );
     }
 
+    // if (category.length > 0) {
+    //   productCopy = productCopy.filter((item) =>
+    //     category.includes(item.category),
+    //   );
+    // }
+
     if (search) {
-      console.log(search.toUpperCase());
       productCopy = productCopy.filter((item) =>
         item.title.toUpperCase().includes(search.toUpperCase()),
       );
     }
+
+    // if (search) {
+    //   console.log(search.toUpperCase());
+    //   productCopy = productCopy.filter((item) =>
+    //     item.title.toUpperCase().includes(search.toUpperCase()),
+    //   );
+    // }
 
     if (sort == "low") {
       productCopy.sort((a, b) => a.price - b.price);
@@ -44,53 +56,74 @@ function Products() {
       // console.log("high part");
       productCopy.sort((a, b) => b.price - a.price);
     }
-    console.log(category);
+    // console.log(category);
     setProductItems(productCopy);
   }, [sort, search, category]);
 
   return (
     <div className="flex justify-center text-center min-h-screen  gap-4 box-border">
-      <div className=" fixed top-0px left-0 w-1/6  h-full text-center shadow-[0_0_30px_rgba(0,0,0,0.23)]">
-        <div className="container text-start text-xl pl-2.5 pt-[50%]">
-          <div>
-            <input
-              className="scale-150 mr-2.5"
-              onChange={handleCategory}
-              type="checkbox"
-              value="men's clothing"
-            />
-            men's clothing
+     
+        <aside
+          className="fixed top-[96px] left-0 w-[260px] h-[calc(100vh-96px)] 
+                 bg-white rounded-r-2xl shadow-[0_0_25px_rgba(0,0,0,0.15)] 
+              px-5 py-6 overflow-y-auto"
+        >
+         
+
+          <div
+            className="flex justify-between items-center 
+            border-b-2 border-blue-800 pb-4 mb-5"
+          >
+            <h2 className="text-xl font-bold text-gray-800">Filter Products</h2>
+
+            <button
+              onClick={() => setCategory([])}
+              className="text-blue-600 font-semibold text-sm
+               hover:text-blue-800 transition-colors"
+            >
+              Clear All
+            </button>
           </div>
-          <div>
-            <input
-              className="scale-150 mr-2.5"
-              onChange={handleCategory}
-              type="checkbox"
-              value="women's clothing"
-            />
-            women's clothing
+
+         
+
+          <div className="flex flex-col gap-4">
+            {[
+              "men's clothing",
+              "women's clothing",
+              "jewelery",
+              "electronics",
+              "footwear",
+              "sports",
+              "toys",
+              "beauty",
+              "bags",
+              "books",
+              "accessories",
+              "home & kitchen",
+            ].map((item) => (
+              <label
+                key={item}
+                className="flex items-center gap-3 
+          text-[17px] text-gray-700 cursor-pointer
+          hover:text-blue-600 transition-colors"
+              >
+                <input
+                  type="checkbox"
+                  value={item}
+                  checked={category.includes(item)}
+                  onChange={handleCategory}
+                  className="w-[19px] h-[19px] accent-blue-600
+                      cursor-pointer"
+                />
+
+                <span className="capitalize">{item}</span>
+              </label>
+            ))}
           </div>
-          <div>
-            <input
-              className="scale-150 mr-2.5"
-              onChange={handleCategory}
-              type="checkbox"
-              value="jewelery"
-            />
-             jewellery
-          </div>
-          <div>
-            <input
-              className="scale-150 mr-2.5"
-              onChange={handleCategory}
-              type="checkbox"
-              value="electronics"
-            />
-            electronics
-          </div>
-        </div>
-      </div>
-      <div className="flex flex-col gap-4 w-4/5 ml-[20%]">
+        </aside>
+      
+      <div className="flex flex-col gap-4 w-4/5 ml-[20%] mt-[96px]">
         <div className="flex justify-center items-center gap-6 p-4 ">
           <div className="flex justify-between  w-[50%] rounded-2xl items-center pl-2.5 pr-2.5 shadow-[0_0_30px_rgba(0,0,0,0.23)] bg-white ">
             <input
