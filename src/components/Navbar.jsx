@@ -6,7 +6,7 @@ function Navbar() {
   // consume
   let { name, setName, cart, getTotalCount } = useContext(shopContext);
   return (
-    <div className="flex flex-wrap gap-5  px-5 justify-between items-center border text-[20px] bg-blue-600 mb-5 fixed top-0 left-0 w-full ">
+    <div className="flex flex-wrap gap-5  px-5 justify-between items-center border text-[20px] bg-blue-600 mb-5 fixed top-0 left-0 w-full z-10 ">
       <div className=" text-3xl font-medium text-white p-2.5 ">
         <h2>ProductExplorer</h2>
       </div>

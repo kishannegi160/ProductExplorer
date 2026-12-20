@@ -9,25 +9,16 @@ export let shopContext = createContext();
 function ShopFunction({ children }) {
   let [name, setName] = useState("Kishan");
   let [cartItem, setCartItem] = useState({});
-  let [cart, setCart] = useState(0);
+  
 
   function handleCart(id, size) {
     if (!size) {
-      toast.info("🦄 Wow so easy!", {
-        position: "bottom-right",
-        autoClose: 2000,
-        hideProgressBar: false,
-        closeOnClick: false,
-        pauseOnHover: true,
-        draggable: true,
-        progress: undefined,
-        theme: "dark",
-        transition: Bounce,
-      });
+      toast.error("🦄 select the size!");
 
       return;
     }
     console.log(size, "", id);
+   
     let cartData = structuredClone(cartItem);
     if (cartData[id]) {
       if (cartData[id][size]) {

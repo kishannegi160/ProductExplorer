@@ -61,7 +61,7 @@ function Products() {
   }, [sort, search, category]);
 
   return (
-    <div className="flex justify-center text-center min-h-screen  gap-4 box-border">
+    <div className="flex justify-center text-center min-h-screen  gap-4 box-border ">
      
         <aside
           className="fixed top-[96px] left-0 w-[260px] h-[calc(100vh-96px)] 
