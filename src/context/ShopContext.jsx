@@ -9,7 +9,6 @@ export let shopContext = createContext();
 function ShopFunction({ children }) {
   let [name, setName] = useState("Kishan");
   let [cartItem, setCartItem] = useState({});
-  
 
   function handleCart(id, size) {
     if (!size) {
@@ -18,7 +17,7 @@ function ShopFunction({ children }) {
       return;
     }
     console.log(size, "", id);
-   
+
     let cartData = structuredClone(cartItem);
     if (cartData[id]) {
       if (cartData[id][size]) {
@@ -49,12 +48,26 @@ function ShopFunction({ children }) {
     }
     return total;
   }
+  function updateQty(id, size, value) {
+    console.log(id, size, value);
+    let cart = structuredClone(cartItem)
+    cart[id][size]= value
+    setCartItem(cart)
+  }
+
+  // function deleteQty(id,size){
+  //   console.log(id,size)
+  //   let cart = structuredClone(cartItem)
+  //   // cart[id][size] = cart[id][size]-1
+  //  delete(cart[id][size]);
+  //   setCartItem(cart)
+  // }
   useEffect(() => {
     // console.log(cartItem);
     let d = getTotalCount();
     console.log("TOTAL ", d);
   }, [cartItem]);
-  let obj = { cartItem, handleCart, getTotalCount };
+  let obj = { cartItem, handleCart, getTotalCount, updateQty };
   return <shopContext.Provider value={obj}>{children}</shopContext.Provider>;
 }
 

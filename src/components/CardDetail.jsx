@@ -1,3 +1,4 @@
+
 import React, { useContext, useEffect, useState } from "react";
 import { useParams } from "react-router-dom";
 import { products } from "../assets/assets";
@@ -10,69 +11,118 @@ function CardDetail() {
   const [size, setSize] = useState("");
   const { id } = useParams();
 
-  let {handleCart} = useContext(shopContext)
-
+  let { handleCart } = useContext(shopContext);
 
   useEffect(() => {
     let product = [...products];
     let selectProduct = product.find((item) => item.id == id);
+
     setCard(selectProduct);
-    console.log(card);
-    let sameCategoryProduct = product.filter(
-      (item) => item.category === selectProduct.category,
-    );
-    setSameCategory(sameCategoryProduct);
-    console.log(size)
-  }, [id,size]);
-  // console.log(sameCategory);
+
+    if (selectProduct) {
+      let sameCategoryProduct = product.filter(
+        (item) => item.category === selectProduct.category
+      );
+
+      setSameCategory(sameCategoryProduct);
+      setSize("");
+    }
+  }, [id]);
 
   return (
     <>
       {card ? (
         <>
-          {" "}
-          <div className="flex flex-col items-center gap-6  ">
-            <h1 className="text-2xl font-bold pt-2.5">PRODUCT DETAILS </h1>
+          <div className="flex flex-col items-center gap-6 px-3 sm:px-5 pt-5">
 
-            <div className="w-[90%] shadow-2xl p-8 rounded-xl flex flex-col flex-wrap ">
-              <div className="flex items-center gap-8 h-80 w-2xl w-full flex-wrap">
-                <div className="w-[30%]  h-[300px]">
-                  <img className=" h-full" src={card.image} alt={card.title} />
+            <h1 className="text-xl sm:text-2xl font-bold text-center">
+              PRODUCT DETAILS
+            </h1>
+
+           
+            <div className="w-full md:w-[90%] shadow-2xl p-4 sm:p-6 md:p-8 rounded-xl">
+
+             
+              <div className="flex flex-col md:flex-row items-center gap-5 md:gap-8">
+
+                <div className="w-full sm:w-[70%] md:w-[35%] h-[250px] sm:h-[300px] flex justify-center items-center">
+                  <img
+                    className="h-full w-full object-contain"
+                    src={card.image}
+                    alt={card.title}
+                  />
                 </div>
 
-                <div className="flex flex-col gap-3  p-2 w-[60%] ">
-                  <p>ID: {card.id}</p>
-                  <p>Title: {card.title}</p>
-                  <p>Price: {card.price}$</p>
-                  <p>Category: {card.category}</p>
-                  <p>Description: {card.description}</p>
-                  <p>Sizes : </p>
-                  <div className="flex gap-2">
+                
+                <div className="flex flex-col gap-3 p-2 w-full md:w-[65%] min-w-0">
+
+                  <p className="break-words">
+                    <span className="font-bold">ID:</span> {card.id}
+                  </p>
+
+                  <p className="break-words">
+                    <span className="font-bold">Title:</span> {card.title}
+                  </p>
+
+                  <p>
+                    <span className="font-bold">Price:</span> {card.price}$
+                  </p>
+
+                  <p className="break-words">
+                    <span className="font-bold">Category:</span> {card.category}
+                  </p>
+
+                  <p className="break-words">
+                    <span className="font-bold">Description:</span> {card.description}
+                  </p>
+
+                 
+                  <p className="font-bold">Sizes:</p>
+
+                  <div className="flex flex-wrap gap-2">
                     {card.size.map((i, index) => (
-                      <button key={index} className={`${(size == i)? "bg-red-400 text-white" : ""} hover:bg-red-800 hover:text-white w-full h-8 border  font-bold`} onClick={() => setSize(i)}>{i}</button>
+                      <button
+                        key={index}
+                        className={`min-w-12 px-3 h-9 border rounded-md font-bold transition-all duration-200
+                        ${
+                          size === i
+                            ? "bg-red-400 text-white"
+                            : "hover:bg-red-800 hover:text-white"
+                        }`}
+                        onClick={() => setSize(i)}
+                      >
+                        {i}
+                      </button>
                     ))}
                   </div>
+
                 </div>
               </div>
 
-              <div className="flex justify-center gap-6 mt-6">
+              
+              <div className="flex flex-col sm:flex-row justify-center gap-4 sm:gap-6 mt-8">
+
                 <button
                   onClick={() => handleCart(id, size)}
-                  className="bg-black text-white px-6 py-3 rounded-lg cursor-pointer"
+                  className="bg-black text-white px-6 py-3 rounded-lg cursor-pointer hover:bg-gray-800 transition-all duration-300 w-full sm:w-auto"
                 >
                   ADD TO CART
                 </button>
 
-                <button className="bg-blue-600 text-white px-6 py-3 rounded-lg cursor-pointer">
+                <button className="bg-blue-600 text-white px-6 py-3 rounded-lg cursor-pointer hover:bg-blue-700 transition-all duration-300 w-full sm:w-auto">
                   BUY
                 </button>
+
               </div>
             </div>
           </div>
-          <div className="text-center mt-5 text-2xl p-2 shadow-[0_0_10px_rgba(0,0,255,0.23)] ">
+
+          <div className="text-center mt-8 text-xl sm:text-2xl p-3 shadow-[0_0_10px_rgba(0,0,255,0.23)]">
             <h1>Same Category Products</h1>
           </div>
-          <div className="flex flex-wrap justify-center gap-5 mt-10">
+
+         
+          <div className="grid grid-cols-2 sm:grid-cols-2 md:grid-cols-3 xl:grid-cols-4 gap-3 md:gap-5 px-3 sm:px-5 mt-8">
             {sameCategory.map((item) => (
               <Cards
                 key={item.id}
@@ -82,10 +132,10 @@ function CardDetail() {
                 price={item.price}
               />
             ))}
-          </div>{" "}
+          </div>
         </>
       ) : (
-        <h1>LOADING</h1>
+        <h1 className="text-center mt-10 text-xl">LOADING...</h1>
       )}
     </>
   );

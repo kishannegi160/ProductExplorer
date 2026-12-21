@@ -1,12 +1,35 @@
+
 import React from "react";
 import { Link } from "react-router-dom";
 
-function Cards({image,title,price,id}) {
+function Cards({ image, title, price, id }) {
   return (
-    <Link to={`/CradDetail/${id}`} className="h-[300px] p-3 shadow-xl rounded-b-2xl w-[250px] transition-all duration-300 ease-in-out hover:scale-105 hover:shadow-2xl ">
-      <img className="h-[78%] w-full" src={image} alt="" />
-      <p className="text-[16px]">{title.slice(0, 50)}...</p>
-      <p>{price}$</p>
+    <Link
+      to={`/CradDetail/${id}`}
+      className="w-full min-w-0 h-[240px] xs:h-[260px] sm:h-[280px] md:h-[300px]
+      p-2 sm:p-3 shadow-lg rounded-xl
+      transition-all duration-300 ease-in-out
+      hover:scale-[1.03] hover:shadow-2xl
+      box-border flex flex-col overflow-hidden bg-white"
+    >
+     
+      <div className="h-[65%] sm:h-[72%] w-full flex justify-center items-center">
+        <img
+          className="h-full w-full object-contain"
+          src={image}
+          alt={title}
+        />
+      </div>
+
+      
+      <p className="text-xs sm:text-sm md:text-base mt-2 line-clamp-2 text-gray-700">
+        {title}
+      </p>
+
+     
+      <p className="text-sm sm:text-base font-bold mt-auto text-blue-700">
+        {price}$
+      </p>
     </Link>
   );
 }
