@@ -14,14 +14,14 @@ function Navbar() {
       <div className="flex justify-between items-center px-3 md:px-5">
 
         <div className="text-2xl md:text-3xl font-medium text-white p-2.5">
-          <h2>ProductExplorer</h2>
+          <h2 className="text-[rediant]">ProductExplorer</h2>
         </div>
 
         
         <div className="hidden md:flex gap-3 lg:gap-5 p-2.5 items-center text-lg">
 
           <Link to="/" className="p-2 w-24 text-center rounded-2xl text-white hover:bg-blue-700">
-            Home
+            Products
           </Link>
 
           <Link to="/About" className="p-2 w-24 text-center rounded-2xl text-white hover:bg-blue-700">

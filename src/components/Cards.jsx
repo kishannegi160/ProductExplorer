@@ -28,7 +28,7 @@ function Cards({ image, title, price, id }) {
 
      
       <p className="text-sm sm:text-base font-bold mt-auto text-blue-700">
-        {price}$
+        ${price}
       </p>
     </Link>
   );

@@ -1,12 +1,13 @@
-import React, { useContext } from "react";
+import React, { useContext, useEffect, useState } from "react";
 
 import { products } from "../assets/assets";
 import { shopContext } from "../context/ShopContext";
+import { Link } from "react-router-dom";
 
 function Cart() {
   
-  let cartData = [];
-  let { cartItem, updateQty } = useContext(shopContext);
+  // let cartData = [];
+  let { cartItem, updateQty,totalAmount,totalQty,cartData } = useContext(shopContext);
 
   // Object.entries(cartItem).forEach(([id, sizes]) => {
   //   Object.entries(sizes).forEach(([size, quantity]) => {
@@ -23,22 +24,23 @@ function Cart() {
   //     }
   //   });
   // });
-  for (let id in cartItem) {
-    for (let size in cartItem[id]) {
-      if (cartItem[id][size] > 0) {
-        let product = products.find((item) => item.id == id);
-        if (product) {
-          cartData.push({
-            ...product,
-            size: size,
-            quantity: cartItem[id][size],
-          });
-        }
-      }
-    }
-  }
+  // console.log(cartItem);
+  // for (let id in cartItem) {
+  //   for (let size in cartItem[id]) {
+  //     if (cartItem[id][size] > 0) {
+  //       let product = products.find((item) => item.id == id);
+  //       if (product) {
+  //         cartData.push({
+  //           ...product,
+  //           size: size,
+  //           quantity: cartItem[id][size],
+  //         });
+  //       }
+  //     }
+  //   }
+  // }
   console.log(cartData);
-
+  
   return (
     <>
       <div className="flex flex-col gap-5 mt-[90px] px-3 sm:px-5">
@@ -89,6 +91,42 @@ function Cart() {
             </div>
           </div>
         ))}
+        {cartData == 0 ? (
+          ""
+        ) : (
+          <div
+            className="flex flex-col lg:flex-row items-stretch lg:items-center gap-4 lg:gap-6
+              w-full p-4 sm:p-6 md:p-8 bg-blue-50 rounded-xl shadow-md box-border"
+          >
+            
+            <div
+              className="flex flex-col sm:flex-row gap-3 w-full lg:flex-1"
+            >
+              <h1
+                className="bg-blue-200 p-3 sm:p-4 font-bold text-sm sm:text-base md:text-lg
+                  rounded-lg text-center flex-1"
+              >
+                Total Items : {totalQty}
+              </h1>
+
+              <h1
+                className="bg-blue-200 p-3 sm:p-4 font-bold text-sm sm:text-base md:text-lg
+                     rounded-lg text-center flex-1"
+              >
+                Total Amount : ${totalAmount}
+              </h1>
+            </div>
+
+            
+            <Link to='/PaymentCart'
+              className="w-full lg:w-auto bg-blue-600 text-white cursor-pointer rounded-xl p-3 sm:px-8 sm:py-4
+                text-base sm:text-lg md:text-xl font-semibold transition-all duration-300 ease-in-out
+               hover:bg-blue-700 hover:scale-[1.02] "
+            >
+              Confirm to payment →
+            </Link>
+          </div>
+        )}
       </div>
     </>
   );

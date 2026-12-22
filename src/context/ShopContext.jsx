@@ -1,4 +1,5 @@
 import { createContext, useEffect, useState } from "react";
+import { products } from "../assets/assets";
 import { toast } from "react-toastify";
 
 // creation
@@ -8,6 +9,8 @@ export let shopContext = createContext();
 
 function ShopFunction({ children }) {
   let [name, setName] = useState("Kishan");
+  let [totalQty, setTotalQty] = useState(0);
+  let [totalAmount, setTotalAmount] = useState(0);
   let [cartItem, setCartItem] = useState({});
 
   function handleCart(id, size) {
@@ -54,6 +57,38 @@ function ShopFunction({ children }) {
     cart[id][size]= value
     setCartItem(cart)
   }
+  let cartData = [];
+
+   console.log(cartItem);
+    for (let id in cartItem) {
+      for (let size in cartItem[id]) {
+        if (cartItem[id][size] > 0) {
+          let product = products.find((item) => item.id == id);
+          if (product) {
+            cartData.push({
+              ...product,
+              size: size,
+              quantity: cartItem[id][size],
+            });
+          }
+        }
+      }
+    }
+
+  useEffect(() => {
+    let totalPrice = cartData.reduce((total, item) => {
+      return total + item.price * item.quantity;
+    }, 0);
+    setTotalAmount(totalPrice);
+    console.log(totalAmount);
+
+    let totalQty = cartData.reduce((total, item) => {
+      return total + item.quantity;
+    }, 0);
+    setTotalQty(totalQty);
+    console.log(totalQty);
+  }, [ cartItem]);
+
 
   // function deleteQty(id,size){
   //   console.log(id,size)
@@ -67,7 +102,7 @@ function ShopFunction({ children }) {
     let d = getTotalCount();
     console.log("TOTAL ", d);
   }, [cartItem]);
-  let obj = { cartItem, handleCart, getTotalCount, updateQty };
+  let obj = { cartItem, handleCart, getTotalCount, updateQty,totalAmount,totalQty,cartData };
   return <shopContext.Provider value={obj}>{children}</shopContext.Provider>;
 }
 

@@ -65,7 +65,7 @@ function CardDetail() {
                   </p>
 
                   <p>
-                    <span className="font-bold">Price:</span> {card.price}$
+                    <span className="font-bold">Price:</span> ${card.price}
                   </p>
 
                   <p className="break-words">
@@ -93,6 +93,7 @@ function CardDetail() {
                       >
                         {i}
                       </button>
+                    
                     ))}
                   </div>
 
