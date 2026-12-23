@@ -81,7 +81,7 @@ function Navbar() {
             onClick={() => setMenuOpen(false)}
             className="p-2 hover:bg-blue-700 rounded-lg"
           >
-            Home
+            Products
           </Link>
 
           <Link

@@ -120,7 +120,7 @@ function Cart() {
             
             <Link to='/PaymentCart'
               className="w-full lg:w-auto bg-blue-600 text-white cursor-pointer rounded-xl p-3 sm:px-8 sm:py-4
-                text-base sm:text-lg md:text-xl font-semibold transition-all duration-300 ease-in-out
+                text-base text-center sm:text-lg md:text-xl font-semibold transition-all duration-300 ease-in-out
                hover:bg-blue-700 hover:scale-[1.02] "
             >
               Confirm to payment →

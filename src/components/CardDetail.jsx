@@ -1,5 +1,6 @@
 
 import React, { useContext, useEffect, useState } from "react";
+import { Link } from "react-router-dom";
 import { useParams } from "react-router-dom";
 import { products } from "../assets/assets";
 import Cards from "./Cards";
@@ -110,9 +111,12 @@ function CardDetail() {
                   ADD TO CART
                 </button>
 
-                <button className="bg-blue-600 text-white px-6 py-3 rounded-lg cursor-pointer hover:bg-blue-700 transition-all duration-300 w-full sm:w-auto">
+                    {size ? ( <Link to='/PaymentCart' className="bg-blue-600 text-white px-6 py-3 text-center rounded-lg cursor-pointer hover:bg-blue-700 transition-all duration-300 w-full sm:w-auto">
                   BUY
-                </button>
+                </Link>): (<button to='/PaymentCart' className="bg-blue-600 text-white px-6 py-3 text-center rounded-lg cursor-pointer hover:bg-blue-700 transition-all duration-300 w-full sm:w-auto">
+                  BUY
+                </button>)}
+               
 
               </div>
             </div>
