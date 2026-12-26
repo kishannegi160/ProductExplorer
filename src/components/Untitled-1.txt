@@ -1,0 +1,132 @@
+import React, { useState } from "react";
+
+const Checkout = () => {
+
+  const [paymentMethod, setPaymentMethod] = useState("COD");
+
+  const userData = {
+    name: "Shubham Goyal",
+    email: "shubham@gmail.com",
+    phone: "9876543210",
+    address: "Delhi"
+  };
+
+  const cart = [
+    { name: "Shoes", price: 1500, quantity: 2 },
+    { name: "T-Shirt", price: 500, quantity: 1 }
+  ];
+
+  const totalAmount = cart.reduce(
+    (total, item) =>
+      total + item.price * item.quantity,
+    0
+  );
+
+  // SINGLE PAYMENT BUTTON FUNCTION
+  const handlePayment = () => {
+
+    if (paymentMethod === "COD") {
+
+      console.log("User Details:", userData);
+      console.log("Order:", cart);
+
+      alert("Order Placed with Cash on Delivery");
+
+    } else if (paymentMethod === "RAZORPAY") {
+
+      openRazorpay();
+
+    } else {
+
+      alert("Please select payment method");
+
+    }
+  };
+
+  // RAZORPAY FUNCTION
+  const openRazorpay = () => {
+
+    const options = {
+      key: "rzp_test_YOUR_KEY_ID",
+      amount: totalAmount * 100,
+      currency: "INR",
+
+      name: "My E-commerce Store",
+      description: "Order Payment",
+
+      prefill: {
+        name: userData.name,
+        email: userData.email,
+        contact: userData.phone
+      },
+
+      notes: {
+        address: userData.address
+      },
+
+      handler: function (response) {
+
+        console.log("Payment ID:",
+          response.razorpay_payment_id);
+
+        alert("Payment Successful!");
+      },
+
+      theme: {
+        color: "#3399cc"
+      }
+    };
+
+    const razorpay = new window.Razorpay(options);
+
+    razorpay.open();
+  };
+
+  return (
+    <div>
+
+      <h2>Checkout</h2>
+
+      <h3>Total: ₹{totalAmount}</h3>
+
+      <label>
+        <input
+          type="radio"
+          name="payment"
+          value="COD"
+          checked={paymentMethod === "COD"}
+          onChange={(e) =>
+            setPaymentMethod(e.target.value)
+          }
+        />
+        Cash on Delivery
+      </label>
+
+      <br />
+
+      <label>
+        <input
+          type="radio"
+          name="payment"
+          value="RAZORPAY"
+          checked={paymentMethod === "RAZORPAY"}
+          onChange={(e) =>
+            setPaymentMethod(e.target.value)
+          }
+        />
+        Online Payment - Razorpay
+      </label>
+
+      <br /><br />
+
+      {/* ONE BUTTON FOR ALL PAYMENT METHODS */}
+
+      <button onClick={handlePayment}>
+        Place Order
+      </button>
+
+    </div>
+  );
+};
+
+export default Checkout;
